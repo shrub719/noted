@@ -4,7 +4,9 @@ Like [Mark](https://github.com/shrub719/mark), but for lecture notes.
 
 ## Setup
 
-The proper setup looks like this:
+Set `NOTED_DIR` in `noted.sh` and `main.py` to be your chosen root directory for Noted.
+
+The proper setup in `NOTED_DIR` looks like this:
 
 ```
 ├── build
@@ -27,6 +29,7 @@ The proper setup looks like this:
    in `build/template.html`.
 - `src/` is where the actual written notes go, in the form of `.md` files.
 - `view/` is where output is generated, as `.html` files that can be viewed in a web browser.
+
 
 ## Usage
 

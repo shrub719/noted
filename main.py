@@ -1,13 +1,16 @@
 import sys, markdown
 from pathlib import Path
 
-TEMPLATE_PATH = Path("/home/andrei/notes/build/template.html")
+NOTED_DIR =  Path.home() / "notes"
+
+TEMPLATE_PATH = NOTED_DIR / "build/template.html"
+INPUT_PATH = NOTED_DIR / "src"
+OUTPUT_PATH = NOTED_DIR / "view"
+
 MD_EXT = [
     "extra"
 ]
-OUTPUT_PATH = Path("/home/andrei/notes/view")
 REFERENCE_SYMBOLS = "∗†🍇🍈🍉🍊🍋🍌🍍🍎🍏🍐🍑🍒🍓🍅"
-
 SYMBOL = lambda n: REFERENCE_SYMBOLS[n % len(REFERENCE_SYMBOLS)]
 
 
@@ -61,12 +64,15 @@ def convert(file):
 
     html = template.format(
         id=id,
+        path = str(NOTED_DIR),
         body=body
     )
 
-    (OUTPUT_PATH / f"{id}.html").write_text(html, encoding="utf-8")
+    output = OUTPUT_PATH / file.relative_to(INPUT_PATH).with_suffix(".html")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(html, encoding="utf-8")
 
-    print("noted: " + id)
+    print("noted: " + str(file.relative_to(INPUT_PATH).with_suffix("")))
 
 
 if __name__ == "__main__":

@@ -1,11 +1,11 @@
-import sys, markdown
+import sys, markdown, os
 from pathlib import Path
 
-NOTED_DIR =  Path.home() / "notes"
+ROOT_PATH =  Path(os.getenv("NOTED_DIR"))
 
-TEMPLATE_PATH = NOTED_DIR / "build/template.html"
-INPUT_PATH = NOTED_DIR / "src"
-OUTPUT_PATH = NOTED_DIR / "view"
+TEMPLATE_PATH = ROOT_PATH / "build/template.html"
+INPUT_PATH = ROOT_PATH / "src"
+OUTPUT_PATH = ROOT_PATH / "view"
 
 MD_EXT = [
     "extra"
@@ -64,7 +64,7 @@ def convert(file):
 
     html = template.format(
         id=id,
-        path = str(NOTED_DIR),
+        path = str(ROOT_PATH),
         body=body
     )
 

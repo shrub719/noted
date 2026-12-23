@@ -4,7 +4,7 @@ Like [Mark](https://github.com/shrub719/mark), but for lecture notes.
 
 ## Setup
 
-Set `NOTED_DIR` in `noted.sh` and `main.py` to be your chosen root directory for Noted.
+Set `NOTED_DIR` in `noted.sh` to be your chosen root directory for Noted.
 
 The proper setup in `NOTED_DIR` looks like this:
 
